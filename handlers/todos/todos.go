@@ -85,8 +85,8 @@ func (f *PatchTodo) Rules() validation.Rules {
 }
 
 func Index(r *web.Request) *web.Response {
-	filters, err := r.Query[TodoFilters]()
-	if err != nil {
+	var filters TodoFilters
+	if err := r.QueryInto(&filters); err != nil {
 		return web.Fail(err)
 	}
 
@@ -116,8 +116,8 @@ func Show(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
-	form, err := r.Validate[StoreTodo]()
-	if err != nil {
+	var form StoreTodo
+	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
@@ -143,8 +143,8 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	form, err := r.Validate[UpdateTodo]()
-	if err != nil {
+	var form UpdateTodo
+	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
@@ -165,8 +165,8 @@ func Patch(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	form, err := r.Validate[PatchTodo]()
-	if err != nil {
+	var form PatchTodo
+	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 

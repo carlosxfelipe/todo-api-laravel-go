@@ -20,8 +20,8 @@ func Index(r *web.Request) *web.Response {
 }
 
 func Store(r *web.Request) *web.Response {
-	form, err := r.Validate[todos.StoreTodo]()
-	if err != nil {
+	var form todos.StoreTodo
+	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
@@ -49,8 +49,8 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	form, err := r.Validate[todos.PatchTodo]()
-	if err != nil {
+	var form todos.PatchTodo
+	if err := r.ValidateInto(&form); err != nil {
 		return web.Fail(err)
 	}
 
