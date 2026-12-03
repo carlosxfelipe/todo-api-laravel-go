@@ -5,4 +5,5 @@
 /public/hot
 /bootstrap/ssr
 .env
+/storage/app/*.sqlite*
 .DS_Store
