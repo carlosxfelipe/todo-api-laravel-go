@@ -94,7 +94,7 @@ func openAPISpec() map[string]any {
 							"in":          "query",
 							"required":    false,
 							"description": "Filter by task priority",
-							"schema":      map[string]any{"$ref": "#/components/schemas/Priority"},
+							"schema":      map[string]any{"type": "string", "enum": []string{"low", "normal", "high"}},
 						},
 					},
 					"responses": map[string]any{
@@ -222,10 +222,8 @@ func openAPISpec() map[string]any {
 		"components": map[string]any{
 			"schemas": map[string]any{
 				"Priority": map[string]any{
-					"type":    "string",
-					"enum":    []string{"low", "normal", "high"},
-					"default": "normal",
-					"example": "normal",
+					"type": "string",
+					"enum": []string{"low", "normal", "high"},
 				},
 				"Todo": map[string]any{
 					"type":     "object",
@@ -249,7 +247,11 @@ func openAPISpec() map[string]any {
 							"maxLength": 255,
 							"example":   "Review pull requests",
 						},
-						"priority": map[string]any{"$ref": "#/components/schemas/Priority"},
+						"priority": map[string]any{
+							"$ref":    "#/components/schemas/Priority",
+							"default": "normal",
+							"example": "normal",
+						},
 					},
 				},
 				"UpdateTodo": map[string]any{
